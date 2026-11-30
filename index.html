@@ -333,12 +333,21 @@
     .stock-check-item.active-no input[type="checkbox"] {
       accent-color: var(--danger);
     }
+    .stock-guide-text {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin: -2px 0 0;
+    }
     .stock-footer-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 0.72rem;
       color: var(--text-sub);
+      border-top: 1px dashed var(--border-light);
+      padding-top: 8px;
     }
     .clear-db-btn {
       background: none;
@@ -349,6 +358,7 @@
       text-decoration: underline;
       cursor: pointer;
       padding: 0;
+      flex-shrink: 0;
     }
     .clear-db-btn:hover {
       color: var(--danger);
@@ -499,6 +509,7 @@
             <span>재고 없음</span>
           </label>
         </div>
+        <div class="stock-guide-text">실제 재고 여부에 체크해주세요</div>
         <div class="stock-footer-row">
           <span id="stockSavedHint">바코드를 생성한 뒤 재고 여부를 체크하세요.</span>
           <button type="button" class="clear-db-btn" id="clearStockDbBtn">기록 초기화</button>
@@ -612,12 +623,13 @@
       const koVoices = cachedVoices.filter((v) => /ko/i.test(v.lang || ""));
       if (!koVoices.length) return null;
 
-      const femaleKeywords = ["yuna", "heami", "sun-hi", "sunhi", "sora", "female", "woman", "여성", "여자"];
-      const matchedFemale = koVoices.find((v) => {
-        const nameLower = `${v.name || ""} ${v.voiceURI || ""}`.toLowerCase();
-        return femaleKeywords.some((kw) => nameLower.includes(kw));
-      });
-      return matchedFemale || koVoices[0];
+      // 밝고 상쾌한 여성 목소리 후보 우선순위
+      const preferredOrder = ["yuna", "sora", "sun-hi", "sunhi", "heami", "jiyeon", "female", "woman", "여성", "여자"];
+      for (const kw of preferredOrder) {
+        const found = koVoices.find((v) => `${v.name || ""} ${v.voiceURI || ""}`.toLowerCase().includes(kw));
+        if (found) return found;
+      }
+      return koVoices[0];
     }
 
     function speakStockStatus(status) {
@@ -628,8 +640,8 @@
       const voice = pickBrightKoreanFemaleVoice();
       if (voice) utter.voice = voice;
       utter.lang = "ko-KR";
-      utter.pitch = 1.18;
-      utter.rate = 1.1;
+      utter.pitch = 1.32;
+      utter.rate = 1.15;
       window.speechSynthesis.speak(utter);
     }
 

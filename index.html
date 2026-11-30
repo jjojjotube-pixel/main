@@ -271,7 +271,6 @@
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
     }
 
-    /* 재고 체크박스 영역 */
     .stock-box {
       background: #f8fafc;
       border: 1px solid var(--border-light);
@@ -485,7 +484,6 @@
         <input id="numberInput" type="text" inputmode="numeric" placeholder="0000000000000" />
       </div>
 
-      <!-- 재고 있음 / 없음 체크박스 (항시 저장 & 언제든 변경 가능) -->
       <div class="stock-box">
         <div class="stock-top">
           <span>재고 상태 체크 (선택 시 자동 저장 &amp; TTS 안내)</span>
@@ -573,6 +571,7 @@
     let lastConfirmedDigits = "";
     let prevCandidateDigits = "";
     let lastSpokenCodeAndStatus = "";
+    let cachedVoices = [];
 
     const STOCK_STORAGE_KEY = "store_barcode_stock_db_v1";
     let stockDb = loadStockDb();
@@ -598,13 +597,39 @@
       savedCountText.textContent = `저장 ${count}건`;
     }
 
+    function refreshVoices() {
+      if (!("speechSynthesis" in window)) return;
+      cachedVoices = window.speechSynthesis.getVoices() || [];
+    }
+
+    if ("speechSynthesis" in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function pickBrightKoreanFemaleVoice() {
+      if (!cachedVoices.length) refreshVoices();
+      const koVoices = cachedVoices.filter((v) => /ko/i.test(v.lang || ""));
+      if (!koVoices.length) return null;
+
+      const femaleKeywords = ["yuna", "heami", "sun-hi", "sunhi", "sora", "female", "woman", "여성", "여자"];
+      const matchedFemale = koVoices.find((v) => {
+        const nameLower = `${v.name || ""} ${v.voiceURI || ""}`.toLowerCase();
+        return femaleKeywords.some((kw) => nameLower.includes(kw));
+      });
+      return matchedFemale || koVoices[0];
+    }
+
     function speakStockStatus(status) {
       if (!status || !("speechSynthesis" in window)) return;
       const msg = status === "in" ? "재고 있음" : "재고 없음";
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(msg);
+      const voice = pickBrightKoreanFemaleVoice();
+      if (voice) utter.voice = voice;
       utter.lang = "ko-KR";
-      utter.rate = 1.05;
+      utter.pitch = 1.18;
+      utter.rate = 1.1;
       window.speechSynthesis.speak(utter);
     }
 

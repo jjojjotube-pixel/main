@@ -5,7 +5,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="./launchericon-512x512.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>스마트 행사태그 스캐너</title>
+  <title>스마트 바코드·QR 스캐너</title>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <style>
@@ -16,10 +16,6 @@
       --primary: #059669;
       --primary-soft: #ecfdf5;
       --primary-border: #a7f3d0;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --amber-border: #fde68a;
-      --blue: #2563eb;
       --text-main: #0f172a;
       --text-sub: #475569;
       --text-muted: #94a3b8;
@@ -52,7 +48,6 @@
       gap: 14px;
     }
 
-    /* 상단 헤더 */
     .header {
       display: flex;
       align-items: center;
@@ -114,7 +109,6 @@
       50% { opacity: 0.35; transform: scale(0.8); }
     }
 
-    /* 카메라 뷰파인더 */
     .camera-card {
       background: var(--bg-card);
       border: 1px solid var(--border-light);
@@ -213,7 +207,6 @@
       line-height: 1.45;
     }
 
-    /* 상태바 */
     .status-banner {
       background: var(--bg-card);
       border: 1px solid var(--border-light);
@@ -230,7 +223,6 @@
       word-break: break-word;
     }
 
-    /* 결과 메인 카드 */
     .result-card {
       background: var(--bg-card);
       border: 1px solid var(--border-light);
@@ -242,47 +234,6 @@
       box-shadow: var(--shadow-md);
     }
 
-    /* 행사 정보 배너 */
-    .promo-box {
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-border);
-      border-radius: 15px;
-      padding: 13px 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .promo-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .promo-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--amber);
-    }
-    .promo-value {
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: -0.4px;
-    }
-    .promo-value.empty {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-    .ocr-raw-hint {
-      font-size: 0.7rem;
-      color: var(--text-sub);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
-    }
-
-    /* 바코드 숫자 입력 */
     .number-wrap {
       display: flex;
       flex-direction: column;
@@ -296,8 +247,8 @@
     }
     #numberInput {
       width: 100%;
-      padding: 12px 14px;
-      font-size: 1.28rem;
+      padding: 13px 14px;
+      font-size: 1.32rem;
       font-weight: 800;
       letter-spacing: 2px;
       text-align: center;
@@ -317,7 +268,6 @@
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
     }
 
-    /* QR & 바코드 패널 */
     .codes-grid {
       display: grid;
       grid-template-columns: 1fr 1.35fr;
@@ -328,7 +278,7 @@
       border: 1px solid var(--border-light);
       border-radius: 15px;
       padding: 11px;
-      min-height: 136px;
+      min-height: 140px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -358,10 +308,9 @@
     #barcode {
       width: 100%;
       max-width: 200px;
-      height: 66px;
+      height: 68px;
     }
 
-    /* 하단 버튼 (일시정지 / 초기화 2단 구성) */
     .action-bar {
       display: grid;
       grid-template-columns: 1.3fr 1fr;
@@ -392,87 +341,16 @@
       border: 1px solid var(--border-light);
       color: var(--text-sub);
     }
-
-    /* 맞춤 행사 문구 추가 카드 */
-    .rule-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: var(--shadow-sm);
-    }
-    .rule-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-    .rule-inputs {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 7px;
-    }
-    .rule-inputs input {
-      padding: 9px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border-light);
-      background: #f8fafc;
-      color: var(--text-main);
-      font-size: 0.8rem;
-      outline: none;
-    }
-    .rule-inputs input:focus {
-      border-color: var(--primary);
-      background: #ffffff;
-    }
-    .rule-add-btn {
-      padding: 9px 14px;
-      border-radius: 11px;
-      border: none;
-      background: var(--text-main);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .rule-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .rule-chip {
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.73rem;
-      font-weight: 600;
-      color: var(--primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .rule-chip button {
-      background: none;
-      border: none;
-      color: #ef4444;
-      font-weight: 800;
-      cursor: pointer;
-      padding: 0;
-      font-size: 0.8rem;
-    }
   </style>
 </head>
 <body>
   <div class="app-wrap">
     <header class="header">
       <div class="brand">
-        <div class="brand-icon">🏷️</div>
+        <div class="brand-icon">🔢</div>
         <div class="brand-text">
-          <h1>스마트 행사태그 스캐너</h1>
-          <p>행사 인식 · 바코드/QR 즉시 변환</p>
+          <h1>스마트 바코드·QR 스캐너</h1>
+          <p>번호 인식 · 바코드/QR 즉시 변환</p>
         </div>
       </div>
       <div class="live-pill" id="liveBadge">
@@ -491,7 +369,7 @@
           <span class="corner br"></span>
           <div class="scan-line" id="scanLine"></div>
         </div>
-        <div class="roi-badge">행사 카드를 초록 프레임 안에 맞춰주세요</div>
+        <div class="roi-badge">바코드나 숫자를 초록 프레임 안에 맞춰주세요</div>
 
         <div class="perm-box" id="permBox">
           <p id="permText">카메라 권한이 필요합니다.</p>
@@ -503,14 +381,6 @@
     <div class="status-banner" id="status">카메라 연결 중...</div>
 
     <section class="result-card">
-      <div class="promo-box">
-        <div class="promo-top">
-          <span class="promo-label">인식된 행사 정보</span>
-        </div>
-        <span class="promo-value empty" id="promoText">스캔 대기 중...</span>
-        <span class="ocr-raw-hint" id="ocrHint">인식 글자: 대기 중</span>
-      </div>
-
       <div class="number-wrap">
         <span class="field-caption">상품 바코드 번호 (직접 수정 후 엔터 가능)</span>
         <input id="numberInput" type="text" inputmode="numeric" placeholder="0000000000000" />
@@ -536,15 +406,6 @@
         <button id="resetBtn" class="btn btn-reset" type="button">↺ 초기화</button>
       </div>
     </section>
-
-    <section class="rule-card">
-      <div class="rule-title">맞춤 행사 문구 추가 (자동 저장)</div>
-      <div class="rule-inputs">
-        <input id="ruleKeyword" type="text" placeholder="인식할 행사 문구 (예: 4개 11,000원)" />
-        <button id="ruleAddBtn" class="rule-add-btn" type="button">추가</button>
-      </div>
-      <div class="rule-list" id="ruleList"></div>
-    </section>
   </div>
 
   <canvas id="cropCanvas" style="display:none;"></canvas>
@@ -557,8 +418,6 @@
     const statusEl = document.getElementById("status");
     const liveText = document.getElementById("liveText");
     const scanLine = document.getElementById("scanLine");
-    const promoTextEl = document.getElementById("promoText");
-    const ocrHintEl = document.getElementById("ocrHint");
     const numberInput = document.getElementById("numberInput");
     const qrContainer = document.getElementById("qrcode");
     const cropCanvas = document.getElementById("cropCanvas");
@@ -570,10 +429,6 @@
     const toggleBtn = document.getElementById("toggleBtn");
     const resetBtn = document.getElementById("resetBtn");
 
-    const ruleKeywordInput = document.getElementById("ruleKeyword");
-    const ruleAddBtn = document.getElementById("ruleAddBtn");
-    const ruleListEl = document.getElementById("ruleList");
-
     let ocrService = null;
     let barcodeReader = null;
     let currentStream = null;
@@ -582,64 +437,8 @@
     let isRecognizing = false;
     let scanTimer = null;
 
-    let lastConfirmedPromo = "";
-    let candidatePromoLabel = "";
-    let candidatePromoStreak = 0;
-
     let lastConfirmedDigits = "";
     let prevCandidateDigits = "";
-
-    const STORAGE_KEY = "custom_promo_keywords_v2";
-    let customKeywords = loadCustomKeywords();
-
-    function loadCustomKeywords() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveCustomKeywords() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(customKeywords));
-      } catch (e) {}
-      renderRuleChips();
-    }
-
-    function renderRuleChips() {
-      ruleListEl.innerHTML = "";
-      customKeywords.forEach((kw, idx) => {
-        const chip = document.createElement("span");
-        chip.className = "rule-chip";
-        chip.innerHTML = `<span>${kw}</span>`;
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.textContent = "×";
-        delBtn.addEventListener("click", () => {
-          customKeywords.splice(idx, 1);
-          saveCustomKeywords();
-        });
-        chip.appendChild(delBtn);
-        ruleListEl.appendChild(chip);
-      });
-    }
-
-    renderRuleChips();
-
-    ruleAddBtn.addEventListener("click", () => {
-      const kw = ruleKeywordInput.value.trim();
-      if (!kw) return;
-      if (!customKeywords.includes(kw)) {
-        customKeywords.push(kw);
-        saveCustomKeywords();
-      }
-      ruleKeywordInput.value = "";
-      lastConfirmedPromo = "";
-      candidatePromoLabel = "";
-      candidatePromoStreak = 0;
-    });
 
     const qrcode = typeof QRCode !== "undefined"
       ? new QRCode(qrContainer, { width: 96, height: 96, correctLevel: QRCode.CorrectLevel.M })
@@ -662,50 +461,6 @@
       return parts.join(" ");
     }
 
-    function extractPromo(rawText) {
-      const text = String(rawText || "");
-      const compact = text.replace(/\s+/g, "");
-      const isCross = compact.includes("교차");
-
-      for (const kw of customKeywords) {
-        const cleanKw = kw.replace(/\s+/g, "");
-        if (cleanKw && compact.includes(cleanKw)) {
-          return kw + (isCross && !kw.includes("교차") ? " (교차)" : "");
-        }
-      }
-
-      const plusMatch = compact.match(/([1-9])\s*\+\s*([1-9])/);
-      if (plusMatch) {
-        const a = plusMatch[1];
-        const b = plusMatch[2];
-        return isCross ? `${a}+${b} 교차` : `${a}+${b} 행사`;
-      }
-
-      const directBundle = compact.match(/([1-9]\d?)개([0-9,]{4,7})원?/);
-      if (directBundle) {
-        const cnt = directBundle[1];
-        const priceNum = parseInt(directBundle[2].replace(/,/g, ""), 10);
-        if (priceNum >= 1000 && priceNum <= 200000) {
-          return `${cnt}개 ${priceNum.toLocaleString()}원${isCross ? " 교차" : ""}`;
-        }
-      }
-
-      const looseBundle = text.match(/([1-9]\d?)\s*개[\s\S]{0,25}?([1-9]\d?,?\d{3})\s*원?/);
-      if (looseBundle) {
-        const cnt = looseBundle[1];
-        const priceNum = parseInt(looseBundle[2].replace(/,/g, ""), 10);
-        if (priceNum >= 1000 && priceNum <= 200000) {
-          return `${cnt}개 ${priceNum.toLocaleString()}원${isCross ? " 교차" : ""}`;
-        }
-      }
-
-      if (compact.includes("할인")) return isCross ? "할인 행사 교차" : "할인 행사";
-      if (compact.includes("증정")) return isCross ? "증정 행사 교차" : "증정 행사";
-      if (compact.includes("특가")) return isCross ? "특가 행사 교차" : "특가 행사";
-
-      return "";
-    }
-
     function tryDecodeBarcodeFromCanvas() {
       if (!barcodeReader) return "";
       try {
@@ -724,16 +479,6 @@
       const ean13 = candidates.find((d) => d.length === 13);
       if (ean13) return ean13;
       return candidates.sort((a, b) => b.length - a.length)[0];
-    }
-
-    function setPromoUI(label) {
-      if (!label) {
-        promoTextEl.textContent = "스캔 대기 중...";
-        promoTextEl.className = "promo-value empty";
-        return;
-      }
-      promoTextEl.textContent = label;
-      promoTextEl.className = "promo-value";
     }
 
     function renderCodes(raw) {
@@ -840,28 +585,6 @@
           const result = await ocrService.recognize(cropCanvas);
           const rawText = extractAllTextFromOcrResult(result);
 
-          if (rawText.trim()) {
-            ocrHintEl.textContent = "인식 글자: " + rawText.replace(/\s+/g, " ").trim();
-          }
-
-          const promoLabel = extractPromo(rawText);
-          if (promoLabel) {
-            if (candidatePromoLabel === promoLabel) {
-              candidatePromoStreak += 1;
-            } else {
-              candidatePromoLabel = promoLabel;
-              candidatePromoStreak = 1;
-            }
-
-            if (candidatePromoStreak >= 2 && promoLabel !== lastConfirmedPromo) {
-              lastConfirmedPromo = promoLabel;
-              setPromoUI(promoLabel);
-            }
-          } else {
-            candidatePromoLabel = "";
-            candidatePromoStreak = 0;
-          }
-
           const digits = decodedBarcode || extractBarcodeDigitsFromOcr(rawText);
           if (digits.length >= 8) {
             if (
@@ -871,13 +594,11 @@
               lastConfirmedDigits = digits;
               prevCandidateDigits = "";
               renderCodes(digits);
-              statusEl.textContent = `✅ 인식 완료: ${lastConfirmedPromo ? lastConfirmedPromo + " · " : ""}${digits}`;
+              statusEl.textContent = "✅ 인식 완료: " + digits;
             } else if (digits !== lastConfirmedDigits) {
               prevCandidateDigits = digits;
-              statusEl.textContent = "🔍 번호 안정화 중: " + digits;
+              statusEl.textContent = "🔍 번호 확인 중: " + digits;
             }
-          } else if (lastConfirmedPromo) {
-            statusEl.textContent = `🏷️ 행사 인식됨: ${lastConfirmedPromo}`;
           }
         } catch (e) {
           console.error(e);
@@ -905,7 +626,7 @@
         ocrService = new PaddleOcrService();
         await ocrService.initialize();
         liveText.textContent = "SCANNING";
-        statusEl.textContent = "✨ 준비 완료 — 행사 카드를 살짝 고정해 비춰주세요";
+        statusEl.textContent = "✨ 준비 완료 — 바코드나 숫자를 비춰주세요";
         toggleBtn.disabled = false;
         scanLoop();
       } catch (err) {
@@ -949,13 +670,8 @@
     resetBtn.addEventListener("click", () => {
       lastConfirmedDigits = "";
       prevCandidateDigits = "";
-      lastConfirmedPromo = "";
-      candidatePromoLabel = "";
-      candidatePromoStreak = 0;
-      ocrHintEl.textContent = "인식 글자: 대기 중";
-      setPromoUI("");
       renderCodes("");
-      statusEl.textContent = "✨ 초기화 완료 — 행사 카드를 비춰주세요";
+      statusEl.textContent = "✨ 초기화 완료 — 바코드나 숫자를 비춰주세요";
     });
 
     init();
